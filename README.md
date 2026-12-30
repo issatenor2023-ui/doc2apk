@@ -49,3 +49,13 @@ Chaque nom d'application donne un identifiant de paquet stable : deux compilatio
 
 - APK de l'atelier : `apksigner verify` OK, badging aapt2 OK, permissions : installation de paquets (API 26+) et écriture dans Téléchargements (API 23-28 uniquement).
 - Moteur testé sur ordinateur (JVM) : un APK de démonstration a été généré, signé, puis vérifié : `apksigner verify` → « Verifies », schéma v1 vrai, nom « Mon Document de Test — Édition 2027 » et paquet patché correctement.
+
+
+## Version HTML (web)
+
+Doc2APK 224 existe aussi en version web, à ouvrir dans Chrome (téléphone ou PC) : https://issatenor2023-ui.github.io/doc2apk/
+
+- Choisissez un PDF, un DOCX ou un TXT, puis un nom d'application, un nom d'éditeur et un logo (facultatif).
+- L'application HTML autonome est fabriquée dans le navigateur : un PDF devient un livre numérique feuilletable (0,28 s par page), un DOCX garde titres, gras, italique, listes et tableaux, un TXT donne des paragraphes.
+- Téléchargez le fichier .html obtenu, ouvrez-le hors ligne ou partagez-le ; le pied de page affiche « votre nom · Droits réservés ».
+- Tout se passe dans le navigateur, aucune donnée n'est envoyée. Signature : Idrissdev 2027.
