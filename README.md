@@ -41,6 +41,7 @@ Chaque nom d'application donne un identifiant de paquet stable : deux compilatio
 - Version 1.1 : correction de l'encodage des textes français de l'atelier, pied de page « Nom · Droit réservé », première page du PDF utilisée comme icône quand aucun logo n'est choisi.
 - Version 1.2 : nouvelle icône Doc2APK (l'image envoyée par l'utilisateur) et signature « Edit BY Idrissa » en bas de l'atelier.
 - Version 1.3 : l'application s'appelle désormais « Doc2APK 224 ».
+- Version 1.4 : nouvelle icône — robot Android sur un document PDF bleu (l'image envoyée par l'utilisateur), arrondie sur fond transparent.
 
 ## Vérifications faites avant livraison
 
