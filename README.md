@@ -56,6 +56,14 @@ Chaque nom d'application donne un identifiant de paquet stable : deux compilatio
 Doc2APK 224 existe aussi en version web, à ouvrir dans Chrome (téléphone ou PC) : https://issatenor2023-ui.github.io/doc2apk/
 
 - Choisissez un PDF, un DOCX ou un TXT, puis un nom d'application, un nom d'éditeur et un logo (facultatif).
-- L'application HTML autonome est fabriquée dans le navigateur : un PDF devient un livre numérique feuilletable (0,28 s par page), un DOCX garde titres, gras, italique, listes et tableaux, un TXT donne des paragraphes.
+- L'application HTML autonome est fabriquée dans le navigateur : un PDF devient un livre numérique au feuilletage papier (la feuille se courbe, suit le doigt et projette son ombre), un DOCX garde titres, gras, italique, listes et tableaux, un TXT donne des paragraphes.
 - Téléchargez le fichier .html obtenu, ouvrez-le hors ligne ou partagez-le ; le pied de page affiche « votre nom · Droits réservés ».
 - Tout se passe dans le navigateur, aucune donnée n'est envoyée. Signature : Idrissdev 2027.
+
+
+## Nouveau en 1.7 (versionCode 8) — feuilletage papier
+
+- Les applications PDF se feuillettent comme un vrai livre : la feuille se plie et se courbe (moteur StPageFlip), avec ombre portée et page suivante révélée pendant le mouvement.
+- Actions réelles : balayage rapide du doigt, glisser lent qui plie la feuille sous le doigt, clic/tap à droite ou à gauche, boutons ‹ › et flèches du clavier.
+- Feuilletage rapide (environ une demi-seconde), file d'attente des appuis rapides, compteur Page X / N et pied de page « Nom de l'éditeur · Droits réservés ».
+- La version HTML pour PC (https://issatenor2023-ui.github.io/doc2apk/ — https://tinyurl.com/2574cl37) embarque le même lecteur : téléchargez le fichier, double-cliquez-le dans Chrome, choisissez un PDF, DOCX ou TXT et générez une application HTML autonome à feuilleter. Testé sur PC (Chrome) : sélection réelle des fichiers, génération en moins d'une seconde, téléchargement et lecture. Signature : Idrissdev 2027.
