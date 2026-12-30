@@ -8,7 +8,7 @@ Vous choisissez un document, vous donnez un nom à l'application, un nom d'édit
 
 1. **Le document** : PDF (chaque page devient une image nette), Word **.docx** (texte, titres, gras, italique, listes, tableaux) ou **.txt**.
 2. **Nom de l'application** : c'est le nom sous l'icône du téléphone.
-3. **Nom de l'éditeur** : affiché « votre nom · Droit réservé » en bas de chaque page de l'application générée.
+3. **Nom de l'éditeur** : affiché « votre nom · Droits réservés » en bas de chaque page de l'application générée.
 4. **Logo** : votre image devient l'icône de l'APK (5 tailles : 48, 72, 96, 144, 192 px). Sans image et pour un PDF, la première page du PDF sert d'icône ; pour un DOCX ou un TXT, le logo Doc2APK est utilisé.
 5. **Générer l'APK** : l'application est compilée, signée, puis enregistrée dans **Téléchargements/Doc2APK**. Les boutons *Installer maintenant* et *Partager l'APK* apparaissent.
 
@@ -38,9 +38,10 @@ Chaque nom d'application donne un identifiant de paquet stable : deux compilatio
 - PDF : 400 pages maximum ; au-delà de 50 pages, la résolution est réduite pour garder un APK raisonnable.
 - Les images incorporées dans un .docx ne sont pas reprises (le texte, les titres et les tableaux le sont).
 - L'APK est signé en v1 (schéma JAR) ; il est accepté par Android 6 à Android 15 (targetSdk 29).
-- Version 1.1 : correction de l'encodage des textes français de l'atelier, pied de page « Nom · Droit réservé », première page du PDF utilisée comme icône quand aucun logo n'est choisi.
+- Version 1.1 : correction de l'encodage des textes français de l'atelier, pied de page « Nom · Droits réservés », première page du PDF utilisée comme icône quand aucun logo n'est choisi.
 - Version 1.2 : nouvelle icône Doc2APK (l'image envoyée par l'utilisateur) et signature « Edit BY Idrissa » en bas de l'atelier.
 - Version 1.3 : l'application s'appelle désormais « Doc2APK 224 ».
+- Version 1.5 : les PDF se feuillettent comme un livre (une page à la fois, animation de tourne-page, balayage du doigt, boutons ‹ et ›, page X / N) ; mention du bas corrigée en « Droits réservés ».
 - Version 1.4 : nouvelle icône — robot Android sur un document PDF bleu (l'image envoyée par l'utilisateur), arrondie sur fond transparent.
 
 ## Vérifications faites avant livraison
