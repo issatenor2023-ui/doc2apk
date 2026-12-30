@@ -1,2 +1,45 @@
-# doc2apk
-Doc2APK — atelier Android : transformer un PDF ou un DOCX en application Android (APK signé), avec logo et nom d'éditeur personnalisés.
+# Doc2APK — PDF ou DOC → application Android
+
+**Doc2APK** est une application Android qui fabrique elle-même des APK, sur le téléphone, sans ordinateur et sans Internet.
+
+Vous choisissez un document, vous donnez un nom à l'application, un nom d'éditeur et un logo : l'atelier produit un APK signé, prêt à installer.
+
+## Ce que fait l'atelier
+
+1. **Le document** : PDF (chaque page devient une image nette), Word **.docx** (texte, titres, gras, italique, listes, tableaux) ou **.txt**.
+2. **Nom de l'application** : c'est le nom sous l'icône du téléphone.
+3. **Nom de l'éditeur** : affiché « © votre nom » en bas de chaque page de l'application générée.
+4. **Logo** : votre image devient l'icône de l'APK (5 tailles : 48, 72, 96, 144, 192 px). Sans image, le logo vert « D2 » est utilisé.
+5. **Générer l'APK** : l'application est compilée, signée, puis enregistrée dans **Téléchargements/Doc2APK**. Les boutons *Installer maintenant* et *Partager l'APK* apparaissent.
+
+L'application générée fonctionne **hors ligne**, ne demande **aucune permission** (ni Internet, ni fichiers) et affiche le document en plein écran avec le titre en haut et l'éditeur en bas.
+
+## Installation de Doc2APK
+
+1. Ouvrez le lien de l'APK dans Chrome sur Android.
+2. Téléchargez le fichier, puis « Installer ».
+3. Si Android demande d'autoriser les sources inconnues, acceptez.
+4. Android 6.0 (API 23) ou plus récent.
+
+## Comment l'atelier compile-t-il ?
+
+L'APK de l'atelier contient un **modèle** WebView minuscule (AndroidManifest binaire, resources.arsc, classes.dex) et le moteur écrit en Java :
+
+- `AxmlStrings` — remplace le nom de l'application et le nom de paquet dans le manifeste binaire (AXML) sans aapt2 ;
+- `ZipWriter` — réécrit l'archive APK (alignement 4 octets de `resources.arsc`) ;
+- `V1Signer` — signe l'APK au format JAR v1 : `MANIFEST.MF`, `CERT.SF` et bloc PKCS#7 (DER construit à la main, RSA SHA-256) ;
+- `ApkCore` — injecte le document, l'icône et la page HTML.
+
+Chaque nom d'application donne un identifiant de paquet stable : deux compilations du même nom se mettent à jour l'une l'autre (même signature).
+
+## Limites connues
+
+- Le format **.doc** (Word 97-2003) n'est pas pris en charge : enregistrez-le en **.docx** ou en **PDF**.
+- PDF : 400 pages maximum ; au-delà de 50 pages, la résolution est réduite pour garder un APK raisonnable.
+- Les images incorporées dans un .docx ne sont pas reprises (le texte, les titres et les tableaux le sont).
+- L'APK est signé en v1 (schéma JAR) ; il est accepté par Android 6 à Android 15 (targetSdk 29).
+
+## Vérifications faites avant livraison
+
+- APK de l'atelier : `apksigner verify` OK, badging aapt2 OK, permissions : installation de paquets (API 26+) et écriture dans Téléchargements (API 23-28 uniquement).
+- Moteur testé sur ordinateur (JVM) : un APK de démonstration a été généré, signé, puis vérifié : `apksigner verify` → « Verifies », schéma v1 vrai, nom « Mon Document de Test — Édition 2027 » et paquet patché correctement.
