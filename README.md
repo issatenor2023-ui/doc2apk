@@ -1,6 +1,6 @@
 # Doc2APK — PDF ou DOC → application Android
 
-**Doc2APK** est une application Android qui fabrique elle-même des APK, sur le téléphone, sans ordinateur et sans Internet.
+**Doc2APK 224** est une application Android qui fabrique elle-même des APK, sur le téléphone, sans ordinateur et sans Internet.
 
 Vous choisissez un document, vous donnez un nom à l'application, un nom d'éditeur et un logo : l'atelier produit un APK signé, prêt à installer.
 
@@ -40,6 +40,7 @@ Chaque nom d'application donne un identifiant de paquet stable : deux compilatio
 - L'APK est signé en v1 (schéma JAR) ; il est accepté par Android 6 à Android 15 (targetSdk 29).
 - Version 1.1 : correction de l'encodage des textes français de l'atelier, pied de page « Nom · Droit réservé », première page du PDF utilisée comme icône quand aucun logo n'est choisi.
 - Version 1.2 : nouvelle icône Doc2APK (l'image envoyée par l'utilisateur) et signature « Edit BY Idrissa » en bas de l'atelier.
+- Version 1.3 : l'application s'appelle désormais « Doc2APK 224 ».
 
 ## Vérifications faites avant livraison
 
